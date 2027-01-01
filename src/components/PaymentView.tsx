@@ -16,6 +16,7 @@ export function PaymentView() {
   const [reference, setReference] = useState(order?.paymentProof?.reference ?? "");
   const [receiptName, setReceiptName] = useState(order?.paymentProof?.receiptName ?? "");
   const [receiptSize, setReceiptSize] = useState(order?.paymentProof?.receiptSizeBytes ?? 0);
+  const [receiptFile, setReceiptFile] = useState<File | null>(null);
   const [receiptPreview, setReceiptPreview] = useState(
     order?.paymentProof?.receiptPreviewUrl ?? "",
   );
@@ -82,6 +83,7 @@ export function PaymentView() {
     }
 
     const reader = new FileReader();
+    setReceiptFile(file);
     reader.onload = () => {
       setReceiptName(file.name);
       setReceiptSize(file.size);
@@ -93,7 +95,7 @@ export function PaymentView() {
     reader.readAsDataURL(file);
   }
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!order || submitting) return;
 
@@ -102,25 +104,32 @@ export function PaymentView() {
       setError("Enter the transaction or reference number from your receipt.");
       return;
     }
-    if (!receiptName) {
+    if (!receiptName || !receiptFile) {
       setError("Attach a screenshot or photo of your payment receipt.");
       return;
     }
 
     setSubmitting(true);
     setError(null);
-    submitPaymentProof({
-      orderId: order.id,
-      method,
-      reference: cleanRef,
-      receiptName,
-      receiptSizeBytes: receiptSize,
-      receiptPreviewUrl: receiptPreview,
-    });
-    navigate("tracking", { orderId: order.id });
+    try {
+      await submitPaymentProof({
+        orderId: order.id,
+        method,
+        reference: cleanRef,
+        receiptName,
+        receiptSizeBytes: receiptSize,
+        receiptPreviewUrl: receiptPreview,
+        receiptFile,
+      });
+      navigate("tracking", { orderId: order.id });
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Unable to submit payment proof. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
-  const canSubmit = reference.trim().length >= 3 && Boolean(receiptName) && !submitting;
+  const canSubmit = reference.trim().length >= 3 && Boolean(receiptName) && Boolean(receiptFile) && !submitting;
 
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-6 pb-24 md:pb-16 space-y-8">

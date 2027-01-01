@@ -1,0 +1,8 @@
+{
+  "appId": "com.gofoodie.customer",
+  "appName": "GoFoodie",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": false
+  }
+}

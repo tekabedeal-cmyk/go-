@@ -2,7 +2,6 @@ import {
   AlertTriangle,
   ArrowLeft,
   Check,
-  FastForward,
   Phone,
   RotateCcw,
   ShieldAlert,
@@ -47,7 +46,6 @@ export function TrackingView() {
     orders,
     activeOrderId,
     navigate,
-    advanceOrderStatus,
     cancelOrder,
     confirmReceipt,
     reportIssue,
@@ -126,17 +124,7 @@ export function TrackingView() {
           <span>All orders</span>
         </button>
 
-        {!isTerminal && (
-          <button
-            type="button"
-            onClick={() => advanceOrderStatus(order.id)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[38px] rounded-xl border border-line bg-surface text-xs font-semibold text-ink hover:bg-surface-muted transition-colors cursor-pointer"
-            title="Preview the next delivery milestone locally"
-          >
-            <FastForward className="w-3.5 h-3.5 text-cocoa" />
-            <span>Advance status (preview)</span>
-          </button>
-        )}
+        {!isTerminal && <span className="text-xs text-muted">Live order updates every few seconds</span>}
       </div>
 
       {/* Status Header */}

@@ -88,6 +88,7 @@ export interface PaymentProof {
 
 export interface OrderRecord {
   id: string;
+  deliveryId?: string;
   code: string;
   idempotencyKey: string;
   status: OrderStatus;

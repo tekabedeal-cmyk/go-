@@ -183,6 +183,49 @@ export const MENU_ITEMS: MenuItem[] = [
   { id: "kids-menu-hot-dogs", name: "Hot Dogs", categoryId: "kids", categoryLabel: "Kids Menu", priceCents: 40000 },
 ];
 
+/**
+ * Convert the live backend catalog into the storefront's presentation shape.
+ * The server owns names, availability, source keys, and prices. The local
+ * catalog is used only for visual metadata such as photos and featured cards.
+ * Unknown categories are intentionally omitted so staff-only categories never
+ * become visible in the customer app by accident.
+ */
+export function mapLiveMenuItems(
+  rows: Array<{ sourceKey: string; category: string; name: string; price: number }>,
+): MenuItem[] {
+  const categoryIds: Record<string, CategoryId> = {
+    breakfast: "breakfast",
+    "traditional dish": "traditional",
+    "salad&rice": "salad-rice",
+    burger: "burger",
+    pizza: "pizza",
+    chicken: "chicken",
+    fish: "fish",
+    "speghett&tagliatelli": "pasta",
+    "wraps/clubs": "wraps-clubs",
+    steak: "steak",
+    "kids menu": "kids",
+  };
+  const categoryLabels = new Map(MENU_CATEGORIES.map((category) => [category.id, category.label]));
+  const visualMetadata = new Map(MENU_ITEMS.map((item) => [item.id, item]));
+
+  return rows.flatMap((row) => {
+    const categoryId = categoryIds[row.category.trim().toLowerCase()];
+    if (!categoryId || !Number.isSafeInteger(row.price) || row.price < 0) return [];
+    const metadata = visualMetadata.get(row.sourceKey);
+    return [{
+      id: row.sourceKey,
+      name: row.name,
+      categoryId,
+      categoryLabel: categoryLabels.get(categoryId) ?? row.category,
+      priceCents: row.price,
+      ...(metadata?.featured ? { featured: true } : {}),
+      ...(metadata?.fasting ? { fasting: true } : {}),
+      ...(metadata?.imageUrl ? { imageUrl: metadata.imageUrl } : {}),
+    }];
+  });
+}
+
 export function formatEtb(cents: number): string {
   return `${(cents / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB`;
 }
