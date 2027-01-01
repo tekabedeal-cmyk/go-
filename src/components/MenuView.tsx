@@ -224,7 +224,7 @@ export function MenuView() {
                           <img
                             src={item.imageUrl}
                             alt=""
-                            className="w-16 h-16 rounded-xl object-cover shrink-0 bg-surface-muted"
+                            className="w-24 aspect-[16/9] rounded-xl object-cover shrink-0 bg-surface-muted"
                             referrerPolicy="no-referrer"
                           />
                         )}

@@ -3,11 +3,11 @@ import { useMemo } from "react";
 import { useStore } from "../context/StoreContext";
 import {
   formatEtbCompact,
-  HERO_IMAGE,
   KITCHEN_INFO,
   MENU_CATEGORIES,
 } from "../data/menu";
 import { isActiveOrder, SHORT_STATUS_LABELS } from "../utils/delivery";
+import { HeroSlideshow } from "./HeroSlideshow";
 
 export function HomeView() {
   const { navigate, addToCart, orders, menuItems, menuLoading, menuError, refreshMenu } = useStore();
@@ -65,43 +65,8 @@ export function HomeView() {
         </div>
       )}
 
-      {/* Section 1: Storefront Split Hero */}
-      <section className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-        <div className="lg:col-span-5 flex flex-col justify-center">
-          <p className="text-sm font-medium text-cocoa">
-            {KITCHEN_INFO.address}
-          </p>
-          <h1
-            className="mt-2 font-display font-bold tracking-tight text-ink leading-[1.06]"
-            style={{
-              fontSize: "clamp(2.5rem, 4.6vw, 3.75rem)",
-              textWrap: "balance",
-            }}
-          >
-            Fresh from our kitchen.
-          </h1>
-
-          <div className="mt-7 flex items-center gap-4">
-            <button
-              type="button"
-              onClick={() => navigate("menu")}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[48px] rounded-xl bg-amber-brand text-near-black text-sm font-bold hover:bg-amber-light active:scale-[0.98] transition-all whitespace-nowrap cursor-pointer"
-            >
-              <span>Order now</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
-
-        <div className="lg:col-span-7 rounded-3xl overflow-hidden bg-surface-muted min-h-[260px] lg:min-h-[400px]">
-          <img
-            src={HERO_IMAGE}
-            alt="Go Foodie spread featuring sizzling tibs, brioche burger, artisan pizza, and fresh salad"
-            className="w-full h-full object-cover"
-            referrerPolicy="no-referrer"
-          />
-        </div>
-      </section>
+      {/* Section 1: Split Animated Advert & Special Menu Slideshow */}
+      <HeroSlideshow />
 
       {menuError && (
         <div role="alert" className="rounded-xl border border-danger/30 bg-danger-bg p-4 text-sm text-danger">
@@ -139,7 +104,7 @@ export function HomeView() {
               key={dish.id}
               className="group bg-surface rounded-2xl border border-line overflow-hidden flex flex-col transition-transform duration-200 hover:-translate-y-0.5"
             >
-              <div className="aspect-[4/3] w-full bg-surface-muted overflow-hidden relative">
+              <div className="aspect-[16/9] w-full bg-surface-muted overflow-hidden relative">
                 {dish.imageUrl ? (
                   <img
                     src={dish.imageUrl}
