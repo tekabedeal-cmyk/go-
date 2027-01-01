@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { AccountView } from "./components/AccountView";
 import { CartDrawer } from "./components/CartDrawer";
@@ -10,6 +11,53 @@ import { PaymentView } from "./components/PaymentView";
 import { TrackingView } from "./components/TrackingView";
 import { StoreProvider, useStore } from "./context/StoreContext";
 import { KITCHEN_INFO } from "./data/menu";
+
+function StartupLoadingPage() {
+  const frameRef = useRef<HTMLIFrameElement>(null);
+  const startedAt = useRef(Date.now());
+  const [finished, setFinished] = useState(false);
+
+  useEffect(() => {
+    const frameWindow = frameRef.current?.contentWindow;
+    if (!frameWindow) return;
+
+    const handleFinished = () => setFinished(true);
+    const finishAnimation = () => {
+      (frameRef.current?.contentWindow as (Window & { finishLoading?: () => void }) | null)
+        ?.finishLoading?.();
+    };
+    frameWindow.addEventListener("splashdone", handleFinished, { once: true });
+    const finishTimer = window.setTimeout(finishAnimation, 3100);
+    const hideTimer = window.setTimeout(() => setFinished(true), 4000);
+
+    return () => {
+      window.clearTimeout(finishTimer);
+      window.clearTimeout(hideTimer);
+      frameWindow.removeEventListener("splashdone", handleFinished);
+    };
+  }, []);
+
+  const handleFrameLoad = () => {
+    if (Date.now() - startedAt.current >= 3100) {
+      (frameRef.current?.contentWindow as (Window & { finishLoading?: () => void }) | null)
+        ?.finishLoading?.();
+    }
+  };
+
+  if (finished) return null;
+
+  return (
+    <div className="fixed inset-0 z-[100] bg-[#ff7500]" role="status" aria-label="Go Delivery is loading">
+      <iframe
+        ref={frameRef}
+        src="/go-delivery-loading.html"
+        title="Go Delivery loading animation"
+        onLoad={handleFrameLoad}
+        className="block h-full w-full border-0"
+      />
+    </div>
+  );
+}
 
 function AppShell() {
   const { view, toast, dismissToast, navigate } = useStore();
@@ -67,6 +115,7 @@ function AppShell() {
 
       <MobileTabBar />
       <CartDrawer />
+      <StartupLoadingPage />
 
       {toast && (
         <div
