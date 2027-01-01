@@ -15,7 +15,6 @@ export function AccountView() {
   const {
     profile,
     addresses,
-    requestSignInCode,
     signIn,
     updateProfile,
     signOut,
@@ -28,9 +27,6 @@ export function AccountView() {
   const [loginPhone, setLoginPhone] = useState(profile.phone);
   const [loginName, setLoginName] = useState(profile.name);
   const [loginError, setLoginError] = useState<string | null>(null);
-  const [otpRequested, setOtpRequested] = useState(false);
-  const [otpCode, setOtpCode] = useState("");
-  const [loginBusy, setLoginBusy] = useState(false);
 
   // Edit profile name
   const [editingName, setEditingName] = useState(false);
@@ -47,7 +43,7 @@ export function AccountView() {
   // FAQ accordion
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-  async function handleSignIn(e: React.FormEvent) {
+  function handleSignIn(e: React.FormEvent) {
     e.preventDefault();
     if (!isValidPhone(loginPhone)) {
       setLoginError("Enter a valid phone number (e.g. 0912345678).");
@@ -60,24 +56,8 @@ export function AccountView() {
         return;
       }
     }
-    if (otpRequested && !/^\d{6}$/.test(otpCode.trim())) {
-      setLoginError("Enter the 6-digit code sent to your phone.");
-      return;
-    }
     setLoginError(null);
-    setLoginBusy(true);
-    try {
-      if (otpRequested) {
-        await signIn(loginPhone, otpCode, loginName);
-      } else {
-        await requestSignInCode(loginPhone);
-        setOtpRequested(true);
-      }
-    } catch (cause) {
-      setLoginError(cause instanceof Error ? cause.message : "Unable to sign in. Please try again.");
-    } finally {
-      setLoginBusy(false);
-    }
+    signIn(loginPhone, loginName);
   }
 
   function handleSaveName(e: React.FormEvent) {
@@ -140,7 +120,7 @@ export function AccountView() {
                   Sign in to Go Foodie
                 </h2>
                 <p className="text-sm text-muted mt-1">
-                  We’ll send a one-time code to verify your phone before connecting your orders to Go Foodie.
+                  Save your name and Ethiopian phone number for faster checkout on every order.
                 </p>
               </div>
               <form onSubmit={handleSignIn} className="space-y-4">
@@ -184,37 +164,15 @@ export function AccountView() {
                     />
                   </div>
                 </div>
-                {otpRequested && (
-                  <div>
-                    <label htmlFor="acct-otp" className="block text-xs font-semibold text-ink mb-1.5">Verification code</label>
-                    <input
-                      id="acct-otp"
-                      type="text"
-                      inputMode="numeric"
-                      autoComplete="one-time-code"
-                      maxLength={6}
-                      value={otpCode}
-                      onChange={(e) => { setOtpCode(e.target.value.replace(/\D/g, "")); setLoginError(null); }}
-                      placeholder="6-digit code"
-                      className="w-full h-11 px-3.5 rounded-xl border border-line bg-canvas text-sm text-ink focus:outline-none focus:ring-2 focus:ring-amber-brand/60"
-                    />
-                  </div>
-                )}
                 {loginError && (
                   <p className="text-xs font-medium text-danger">{loginError}</p>
                 )}
                 <button
                   type="submit"
-                  disabled={loginBusy}
                   className="px-6 py-2.5 min-h-[44px] rounded-xl bg-amber-brand text-near-black text-sm font-bold hover:bg-amber-light transition-colors cursor-pointer"
                 >
-                  {loginBusy ? "Please wait…" : otpRequested ? "Verify & sign in" : "Send verification code"}
+                  Save &amp; sign in
                 </button>
-                {otpRequested && !loginBusy && (
-                  <button type="button" onClick={() => { setOtpRequested(false); setOtpCode(""); setLoginError(null); }} className="ml-3 text-sm font-semibold text-cocoa underline underline-offset-2">
-                    Change phone number
-                  </button>
-                )}
               </form>
             </section>
           ) : (

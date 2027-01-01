@@ -4,6 +4,7 @@ import { useStore } from "../context/StoreContext";
 import {
   formatEtbCompact,
   MENU_CATEGORIES,
+  MENU_ITEMS,
   type MenuItem,
 } from "../data/menu";
 
@@ -14,10 +15,6 @@ export function MenuView() {
     cart,
     cartCount,
     cartSubtotalCents,
-    menuItems,
-    menuLoading,
-    menuError,
-    refreshMenu,
     addToCart,
     decrementCartItem,
     setCartOpen,
@@ -34,7 +31,7 @@ export function MenuView() {
 
   const filteredItems = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return menuItems.filter((item) => {
+    return MENU_ITEMS.filter((item) => {
       if (selectedCategory !== "all" && item.categoryId !== selectedCategory) {
         return false;
       }
@@ -45,7 +42,7 @@ export function MenuView() {
         item.categoryLabel.toLowerCase().includes(q)
       );
     });
-  }, [menuItems, selectedCategory, fastingOnly, query]);
+  }, [selectedCategory, fastingOnly, query]);
 
   const groupedItems = useMemo(() => {
     const groups: { id: string; label: string; items: MenuItem[] }[] = [];
@@ -58,10 +55,6 @@ export function MenuView() {
     return groups;
   }, [filteredItems]);
 
-  const visibleCategories = MENU_CATEGORIES.filter((category) =>
-    menuItems.some((item) => item.categoryId === category.id),
-  );
-
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-32 md:pb-16">
       {/* Menu Heading */}
@@ -71,7 +64,7 @@ export function MenuView() {
             Go Foodie Menu
           </h1>
           <p className="text-sm text-muted mt-1.5 tabular-nums">
-            {filteredItems.length} of {menuItems.length} dishes · Live prices in Ethiopian Birr (ETB)
+            {filteredItems.length} of {MENU_ITEMS.length} dishes · Exact printed-menu prices in Ethiopian Birr (ETB)
           </p>
         </div>
 
@@ -113,19 +106,6 @@ export function MenuView() {
         </div>
       </div>
 
-      {menuLoading && (
-        <p className="py-8 text-center text-sm text-muted">Loading the current Go Foodie menu…</p>
-      )}
-      {menuError && (
-        <div role="alert" className="my-6 rounded-xl border border-danger/30 bg-danger-bg p-4 text-sm text-danger">
-          <p>{menuError}</p>
-          <button type="button" onClick={() => void refreshMenu()} className="mt-2 font-semibold underline underline-offset-2">Retry menu loading</button>
-        </div>
-      )}
-      {!menuLoading && !menuError && menuItems.length === 0 && (
-        <p className="py-8 text-center text-sm text-muted">No customer menu items are available right now.</p>
-      )}
-
       {/* Category Filter Rail */}
       <div
         className="flex items-center gap-2 overflow-x-auto no-scrollbar py-5 border-b border-line"
@@ -145,7 +125,7 @@ export function MenuView() {
         >
           All
         </button>
-        {visibleCategories.map((category) => {
+        {MENU_CATEGORIES.map((category) => {
           const active = selectedCategory === category.id;
           return (
             <button

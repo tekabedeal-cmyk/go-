@@ -6,15 +6,16 @@ import {
   HERO_IMAGE,
   KITCHEN_INFO,
   MENU_CATEGORIES,
+  MENU_ITEMS,
 } from "../data/menu";
 import { isActiveOrder, SHORT_STATUS_LABELS } from "../utils/delivery";
 
 export function HomeView() {
-  const { navigate, addToCart, orders, menuItems, menuLoading, menuError, refreshMenu } = useStore();
+  const { navigate, addToCart, orders } = useStore();
 
   const signatureDishes = useMemo(
-    () => menuItems.filter((item) => item.featured && item.imageUrl).slice(0, 6),
-    [menuItems],
+    () => MENU_ITEMS.filter((item) => item.featured && item.imageUrl).slice(0, 6),
+    [],
   );
 
   const activeOrder = useMemo(
@@ -24,11 +25,11 @@ export function HomeView() {
 
   const categoryCounts = useMemo(() => {
     const map = new Map<string, number>();
-    for (const item of menuItems) {
+    for (const item of MENU_ITEMS) {
       map.set(item.categoryId, (map.get(item.categoryId) ?? 0) + 1);
     }
     return map;
-  }, [menuItems]);
+  }, []);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24 md:pb-16 space-y-16 lg:space-y-20">
@@ -103,13 +104,6 @@ export function HomeView() {
         </div>
       </section>
 
-      {menuError && (
-        <div role="alert" className="rounded-xl border border-danger/30 bg-danger-bg p-4 text-sm text-danger">
-          <p>We couldn’t load current menu and prices from Go Foodie.</p>
-          <button type="button" onClick={() => void refreshMenu()} className="mt-2 font-semibold underline underline-offset-2">Try again</button>
-        </div>
-      )}
-
       {/* Section 2: Featured Signature Dishes (3-column uniform grid) */}
       <section className="space-y-6">
         <div className="flex items-end justify-between gap-4 border-b border-line pb-4">
@@ -126,13 +120,10 @@ export function HomeView() {
             onClick={() => navigate("menu")}
             className="text-sm font-semibold text-cocoa hover:text-cocoa-deep whitespace-nowrap shrink-0 cursor-pointer"
           >
-            Full menu ({menuItems.length})
+            Full menu ({MENU_ITEMS.length})
           </button>
         </div>
 
-        {menuLoading ? (
-          <p className="py-8 text-center text-sm text-muted">Loading the current menu…</p>
-        ) : (
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {signatureDishes.map((dish) => (
             <article
@@ -181,7 +172,6 @@ export function HomeView() {
             </article>
           ))}
         </div>
-        )}
       </section>
 
       {/* Section 3: Browse by Kitchen Category */}
