@@ -32,6 +32,7 @@ export function HeroSlideshow() {
   const [paused, setPaused] = useState(false);
   const [failedImages, setFailedImages] = useState<Set<string>>(() => new Set());
   const touchStartXRef = useRef<number | null>(null);
+  const pointerFocusedRef = useRef(false);
 
   const count = slides.length;
   const activeSlide = slides[activeIndex];
@@ -82,15 +83,27 @@ export function HeroSlideshow() {
     <section
       aria-roledescription="carousel"
       aria-label="Go Foodie featured specials"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
+      onPointerEnter={(e) => {
+        if (e.pointerType === "mouse") setPaused(true);
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType === "mouse") setPaused(false);
+      }}
+      onPointerDown={() => {
+        pointerFocusedRef.current = true;
+      }}
+      onFocus={() => {
+        if (!pointerFocusedRef.current) setPaused(true);
+      }}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
           setPaused(false);
         }
       }}
-      onKeyDown={handleKeyDown}
+      onKeyDown={(e) => {
+        pointerFocusedRef.current = false;
+        handleKeyDown(e);
+      }}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
       className={`relative rounded-3xl overflow-hidden flex items-stretch bg-gradient-to-r from-[#2D1408] via-[#5C2B11] to-[#1A0E08] shadow-sm min-h-[245px] sm:min-h-[300px] md:min-h-[350px] lg:min-h-[410px] ${
