@@ -38,7 +38,9 @@ export interface MenuItem {
   imageUrl?: string;
 }
 
-export const HERO_IMAGE = "/src/assets/images/hero_gofoodie_feast_1798813767441.jpg";
+const assetUrl = (path: string) => `${import.meta.env.BASE_URL}${path}`;
+
+export const HERO_IMAGE = assetUrl("src/assets/images/hero_gofoodie_feast_1798813767441.jpg");
 
 export const KITCHEN_INFO = {
   name: "Go Foodie Café & Restaurant",
@@ -70,12 +72,12 @@ export const PAYMENT_ACCOUNTS = [
 ] as const;
 
 export const MENU_CATEGORIES: MenuCategory[] = [
-  { id: "breakfast", label: "Breakfast", description: "Morning fetira, chechebsa, ful, and eggs", imageUrl: "/src/assets/images/dish_breakfast_spread_1798813771276.jpg" },
-  { id: "traditional", label: "Traditional", description: "Tibs, shiro, and sharing combos with injera", imageUrl: "/src/assets/images/dish_traditional_combo_1798813767462.jpg" },
+  { id: "breakfast", label: "Breakfast", description: "Morning fetira, chechebsa, ful, and eggs", imageUrl: assetUrl("src/assets/images/dish_breakfast_spread_1798813771276.jpg") },
+  { id: "traditional", label: "Traditional", description: "Tibs, shiro, and sharing combos with injera", imageUrl: assetUrl("src/assets/images/dish_traditional_combo_1798813767462.jpg") },
   { id: "salad-rice", label: "Salad & Rice", description: "Crisp bowls and seasoned basmati plates" },
-  { id: "burger", label: "Burgers", description: "Stacked brioche burgers and toasted sandwiches", imageUrl: "/src/assets/images/dish_signature_burger_1798813768867.jpg" },
-  { id: "pizza", label: "Pizza", description: "Stone-baked specialty pies made to order", imageUrl: "/src/assets/images/dish_artisan_pizza_1798813769097.jpg" },
-  { id: "chicken", label: "Chicken", description: "Roasted, sizzling, and crispy chicken plates", imageUrl: "/src/assets/images/dish_chicken_platter_1798813770651.jpg" },
+  { id: "burger", label: "Burgers", description: "Stacked brioche burgers and toasted sandwiches", imageUrl: assetUrl("src/assets/images/dish_signature_burger_1798813768867.jpg") },
+  { id: "pizza", label: "Pizza", description: "Stone-baked specialty pies made to order", imageUrl: assetUrl("src/assets/images/dish_artisan_pizza_1798813769097.jpg") },
+  { id: "chicken", label: "Chicken", description: "Roasted, sizzling, and crispy chicken plates", imageUrl: assetUrl("src/assets/images/dish_chicken_platter_1798813770651.jpg") },
   { id: "fish", label: "Fish", description: "Fresh goulash, cutlets, and golden fingers" },
   { id: "pasta", label: "Pasta", description: "Classic spaghetti and creamy alfredo plates" },
   { id: "wraps-clubs", label: "Wraps & Clubs", description: "Toasted club sandwiches and savory wraps" },
@@ -86,9 +88,9 @@ export const MENU_CATEGORIES: MenuCategory[] = [
 export const MENU_ITEMS: MenuItem[] = [
   { id: "breakfast-pan-cake", name: "Pan Cake", categoryId: "breakfast", categoryLabel: "Breakfast", priceCents: 30000, fasting: true },
   { id: "breakfast-french-toast", name: "French Toast", categoryId: "breakfast", categoryLabel: "Breakfast", priceCents: 33000, fasting: true },
-  { id: "breakfast-special-fetira", name: "Special Fetira", categoryId: "breakfast", categoryLabel: "Breakfast", priceCents: 45000, featured: true, imageUrl: "/src/assets/images/dish_breakfast_spread_1798813771276.jpg" },
+  { id: "breakfast-special-fetira", name: "Special Fetira", categoryId: "breakfast", categoryLabel: "Breakfast", priceCents: 45000, featured: true, imageUrl: assetUrl("src/assets/images/dish_breakfast_spread_1798813771276.jpg") },
   { id: "breakfast-fasting-fetira", name: "Fasting Fetira", categoryId: "breakfast", categoryLabel: "Breakfast", priceCents: 35000, fasting: true },
-  { id: "breakfast-special-chechebsa", name: "Special Chechebsa", categoryId: "breakfast", categoryLabel: "Breakfast", priceCents: 44000, featured: true, imageUrl: "/src/assets/images/dish_breakfast_spread_1798813771276.jpg" },
+  { id: "breakfast-special-chechebsa", name: "Special Chechebsa", categoryId: "breakfast", categoryLabel: "Breakfast", priceCents: 44000, featured: true, imageUrl: assetUrl("src/assets/images/dish_breakfast_spread_1798813771276.jpg") },
   { id: "breakfast-fasting-chechebsa", name: "Fasting Chechebsa", categoryId: "breakfast", categoryLabel: "Breakfast", priceCents: 30000, fasting: true },
   { id: "breakfast-special-ful", name: "Special Ful", categoryId: "breakfast", categoryLabel: "Breakfast", priceCents: 40000 },
   { id: "breakfast-normal-ful", name: "Normal Ful", categoryId: "breakfast", categoryLabel: "Breakfast", priceCents: 30000 },
@@ -120,8 +122,8 @@ export const MENU_ITEMS: MenuItem[] = [
   { id: "salad-rice-basmati-rice-with-vegetable", name: "Basmati Rice with Vegetable", categoryId: "salad-rice", categoryLabel: "Salad & Rice", priceCents: 40000, fasting: true },
   { id: "salad-rice-basmati-rice-with-chicken", name: "Basmati Rice With Chicken", categoryId: "salad-rice", categoryLabel: "Salad & Rice", priceCents: 65000 },
   { id: "burger-chicken-burger", name: "Chicken Burger", categoryId: "burger", categoryLabel: "Burgers", priceCents: 78000 },
-  { id: "burger-double-chicken-burger", name: "Double Chicken Burger", categoryId: "burger", categoryLabel: "Burgers", priceCents: 95000, imageUrl: "/src/assets/images/dish_signature_burger_1798813768867.jpg" },
-  { id: "burger-go-foodie-burger", name: "Go Foodie Burger", categoryId: "burger", categoryLabel: "Burgers", priceCents: 80000, featured: true, imageUrl: "/src/assets/images/dish_signature_burger_1798813768867.jpg" },
+  { id: "burger-double-chicken-burger", name: "Double Chicken Burger", categoryId: "burger", categoryLabel: "Burgers", priceCents: 95000, imageUrl: assetUrl("src/assets/images/dish_signature_burger_1798813768867.jpg") },
+  { id: "burger-go-foodie-burger", name: "Go Foodie Burger", categoryId: "burger", categoryLabel: "Burgers", priceCents: 80000, featured: true, imageUrl: assetUrl("src/assets/images/dish_signature_burger_1798813768867.jpg") },
   { id: "burger-beef-burger", name: "Beef Burger", categoryId: "burger", categoryLabel: "Burgers", priceCents: 60000 },
   { id: "burger-cheese-burger", name: "Cheese Burger", categoryId: "burger", categoryLabel: "Burgers", priceCents: 65000 },
   { id: "burger-chicken-sandwich", name: "Chicken Sandwich", categoryId: "burger", categoryLabel: "Burgers", priceCents: 65000 },
@@ -129,24 +131,24 @@ export const MENU_ITEMS: MenuItem[] = [
   { id: "burger-egg-burger", name: "Egg Burger", categoryId: "burger", categoryLabel: "Burgers", priceCents: 60000 },
   { id: "burger-double-burger", name: "Double Burger", categoryId: "burger", categoryLabel: "Burgers", priceCents: 95000 },
   { id: "burger-burrito", name: "Burrito", categoryId: "burger", categoryLabel: "Burgers", priceCents: 90000 },
-  { id: "pizza-chicken-pizza", name: "Chicken Pizza", categoryId: "pizza", categoryLabel: "Pizza", priceCents: 85000, imageUrl: "/src/assets/images/dish_artisan_pizza_1798813769097.jpg" },
+  { id: "pizza-chicken-pizza", name: "Chicken Pizza", categoryId: "pizza", categoryLabel: "Pizza", priceCents: 85000, imageUrl: assetUrl("src/assets/images/dish_artisan_pizza_1798813769097.jpg") },
   { id: "pizza-large-meat-lover-spicy-pizza", name: "Large Meat Lover Spicy Pizza", categoryId: "pizza", categoryLabel: "Pizza", priceCents: 75000 },
   { id: "pizza-large-margharitta-pizza", name: "Large Margharitta Pizza", categoryId: "pizza", categoryLabel: "Pizza", priceCents: 60000 },
   { id: "pizza-tuna-pizza", name: "Tuna Pizza", categoryId: "pizza", categoryLabel: "Pizza", priceCents: 78000 },
   { id: "pizza-fasting-tuna-pizza", name: "Fasting Tuna Pizza", categoryId: "pizza", categoryLabel: "Pizza", priceCents: 75000 },
   { id: "pizza-large-vegetable-pizza", name: "Large Vegetable Pizza", categoryId: "pizza", categoryLabel: "Pizza", priceCents: 60000, fasting: true },
   { id: "pizza-four-season-pizza", name: "Four Season Pizza", categoryId: "pizza", categoryLabel: "Pizza", priceCents: 90000 },
-  { id: "pizza-go-foodie-special-pizza", name: "Go Foodie Special Pizza", categoryId: "pizza", categoryLabel: "Pizza", priceCents: 95000, featured: true, imageUrl: "/src/assets/images/dish_artisan_pizza_1798813769097.jpg" },
+  { id: "pizza-go-foodie-special-pizza", name: "Go Foodie Special Pizza", categoryId: "pizza", categoryLabel: "Pizza", priceCents: 95000, featured: true, imageUrl: assetUrl("src/assets/images/dish_artisan_pizza_1798813769097.jpg") },
   { id: "pizza-pepperoni-pizza", name: "Pepperoni Pizza", categoryId: "pizza", categoryLabel: "Pizza", priceCents: 80000 },
   { id: "pizza-crispy-chicken-pizza", name: "Crispy Chicken Pizza", categoryId: "pizza", categoryLabel: "Pizza", priceCents: 90000 },
   { id: "chicken-chicken-nuggets", name: "Chicken Nuggets", categoryId: "chicken", categoryLabel: "Chicken", priceCents: 85000 },
   { id: "chicken-chicken-sizzling", name: "Chicken Sizzling", categoryId: "chicken", categoryLabel: "Chicken", priceCents: 80000 },
   { id: "chicken-grilled-chicken-breast", name: "Grilled Chicken Breast", categoryId: "chicken", categoryLabel: "Chicken", priceCents: 83000 },
   { id: "chicken-whole-chicken-roast", name: "Whole Chicken Roast", categoryId: "chicken", categoryLabel: "Chicken", priceCents: 330000 },
-  { id: "chicken-half-chicken-roast", name: "Half Chicken Roast", categoryId: "chicken", categoryLabel: "Chicken", priceCents: 170000, featured: true, imageUrl: "/src/assets/images/dish_chicken_platter_1798813770651.jpg" },
+  { id: "chicken-half-chicken-roast", name: "Half Chicken Roast", categoryId: "chicken", categoryLabel: "Chicken", priceCents: 170000, featured: true, imageUrl: assetUrl("src/assets/images/dish_chicken_platter_1798813770651.jpg") },
   { id: "chicken-stir-fried-chicken", name: "Stir Fried Chicken", categoryId: "chicken", categoryLabel: "Chicken", priceCents: 89000 },
   { id: "chicken-chicken-cutlet", name: "Chicken Cutlet", categoryId: "chicken", categoryLabel: "Chicken", priceCents: 96000 },
-  { id: "chicken-crispy-chicken", name: "Crispy Chicken", categoryId: "chicken", categoryLabel: "Chicken", priceCents: 110000, imageUrl: "/src/assets/images/dish_chicken_platter_1798813770651.jpg" },
+  { id: "chicken-crispy-chicken", name: "Crispy Chicken", categoryId: "chicken", categoryLabel: "Chicken", priceCents: 110000, imageUrl: assetUrl("src/assets/images/dish_chicken_platter_1798813770651.jpg") },
   { id: "chicken-chicken-tibs", name: "Chicken Tibs", categoryId: "chicken", categoryLabel: "Chicken", priceCents: 90000 },
   { id: "fish-fish-goulash", name: "Fish Goulash", categoryId: "fish", categoryLabel: "Fish", priceCents: 70000 },
   { id: "fish-fish-cutlet", name: "Fish Cutlet", categoryId: "fish", categoryLabel: "Fish", priceCents: 65000 },

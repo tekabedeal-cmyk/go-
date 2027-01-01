@@ -33,7 +33,7 @@ export function Navbar() {
           aria-label="Go Foodie home"
         >
           <img
-            src="/src/assets/brand/gofoodie-app-icon.png"
+            src={`${import.meta.env.BASE_URL}src/assets/brand/gofoodie-app-icon.png`}
             alt=""
             className="w-7 h-7 rounded-lg object-cover shrink-0"
             referrerPolicy="no-referrer"
