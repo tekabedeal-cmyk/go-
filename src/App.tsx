@@ -50,7 +50,7 @@ function StartupLoadingPage() {
     <div className="fixed inset-0 z-[100] bg-[#ff7500]" role="status" aria-label="Go Delivery is loading">
       <iframe
         ref={frameRef}
-        src="/go-delivery-loading.html"
+        src={`${import.meta.env.BASE_URL}go-delivery-loading.html`}
         title="Go Delivery loading animation"
         onLoad={handleFrameLoad}
         className="block h-full w-full border-0"
