@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gofoodie-customer-pwa-v1';
+const CACHE_NAME = 'gofoodie-customer-pwa-v2';
 const appBase = new URL(self.registration.scope);
 const shellFiles = [
   appBase.href,
