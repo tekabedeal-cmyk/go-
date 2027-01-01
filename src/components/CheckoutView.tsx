@@ -5,7 +5,6 @@ import { formatEtb, KITCHEN_INFO } from "../data/menu";
 import type { GeoPoint } from "../types";
 import {
   computeRoadDistanceKm,
-  estimateDeliveryFeeCents,
   isValidPhone,
   newIdempotencyKey,
   validateName,
@@ -53,8 +52,6 @@ export function CheckoutView() {
       : undefined;
 
   const roadKm = pin ? computeRoadDistanceKm(pin) : null;
-  const deliveryFeeCents = roadKm !== null ? estimateDeliveryFeeCents(roadKm) : null;
-  const totalCents = cartSubtotalCents + (deliveryFeeCents ?? 0);
 
   if (cartCount === 0) {
     return (
@@ -95,7 +92,7 @@ export function CheckoutView() {
     setError(null);
   }
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (submitting) return;
 
@@ -112,6 +109,10 @@ export function CheckoutView() {
       setError("Set your delivery pin on the map or choose a saved address.");
       return;
     }
+    if (!profile.signedIn) {
+      setError("Sign in with your phone number before placing an order.");
+      return;
+    }
     if (activeAddressText.trim().length < 5) {
       setError("Enter a clear street address or landmark for your rider.");
       return;
@@ -119,20 +120,25 @@ export function CheckoutView() {
 
     setSubmitting(true);
     setError(null);
-    const created = createOrder({
-      dropoff: {
-        label: activeAddressLabel,
-        address: activeAddressText.trim(),
-        contactName: contactName.trim(),
-        contactPhone: contactPhone.trim(),
-        point: pin,
-      },
-      customerNote,
-      idempotencyKey: idempotencyKeyRef.current,
-    });
-    idempotencyKeyRef.current = newIdempotencyKey();
-    setSubmitting(false);
-    navigate("payment", { orderId: created.id });
+    try {
+      const created = await createOrder({
+        dropoff: {
+          label: activeAddressLabel,
+          address: activeAddressText.trim(),
+          contactName: contactName.trim(),
+          contactPhone: contactPhone.trim(),
+          point: pin,
+        },
+        customerNote,
+        idempotencyKey: idempotencyKeyRef.current,
+      });
+      idempotencyKeyRef.current = newIdempotencyKey();
+      navigate("payment", { orderId: created.id });
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Unable to place the order. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -321,17 +327,14 @@ export function CheckoutView() {
               <span className="tabular-nums text-ink">{formatEtb(cartSubtotalCents)}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-muted">
-                Delivery{roadKm !== null ? ` (${roadKm.toFixed(1)} km)` : ""}
-              </span>
-              <span className="tabular-nums text-ink">
-                {deliveryFeeCents !== null ? formatEtb(deliveryFeeCents) : "Select pin"}
-              </span>
+              <span className="text-muted">Route distance</span>
+              <span className="tabular-nums text-ink">{roadKm !== null ? `${roadKm.toFixed(1)} km` : "Select pin"}</span>
             </div>
+            <p className="text-xs text-muted">The server confirms your payable amount when it creates the order.</p>
             <div className="pt-3 mt-2 border-t border-line flex justify-between items-baseline">
-              <span className="font-bold text-ink">Order total</span>
+              <span className="font-bold text-ink">Menu subtotal</span>
               <span className="font-display text-2xl font-bold text-ink tabular-nums">
-                {formatEtb(totalCents)}
+                {formatEtb(cartSubtotalCents)}
               </span>
             </div>
           </div>
@@ -352,7 +355,7 @@ export function CheckoutView() {
           >
             {submitting
               ? "Creating order…"
-              : `Place order · ${formatEtb(totalCents)}`}
+              : "Place order & review server total"}
           </button>
 
           <p className="text-xs text-muted text-center">

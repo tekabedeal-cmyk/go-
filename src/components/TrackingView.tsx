@@ -16,7 +16,6 @@ import {
   canConfirmReceipt,
   formatOrderDate,
   formatOrderTime,
-  getNextSimulatedStatus,
   INCIDENT_BANNER,
   isTerminalOrder,
   ISSUE_CATEGORIES,
@@ -47,7 +46,6 @@ export function TrackingView() {
     orders,
     activeOrderId,
     navigate,
-    advanceOrderStatus,
     cancelOrder,
     confirmReceipt,
     reportIssue,
@@ -98,7 +96,6 @@ export function TrackingView() {
   const isTerminal = isTerminalOrder(order.status);
   const allowCancel = canCancelOrder(order);
   const allowConfirm = canConfirmReceipt(order);
-  const nextStatus = getNextSimulatedStatus(order.status);
 
   function submitCancel() {
     if (!order || !cancelReason) return;
@@ -127,15 +124,7 @@ export function TrackingView() {
           <span>All orders</span>
         </button>
 
-        {!isTerminal && nextStatus && (
-          <button
-            type="button"
-            onClick={() => advanceOrderStatus(order.id)}
-            className="px-3.5 py-2 min-h-[38px] rounded-xl border border-line bg-surface text-xs font-semibold text-cocoa hover:bg-surface-warm transition-colors cursor-pointer"
-          >
-            Advance status (preview)
-          </button>
-        )}
+        {!isTerminal && <span className="text-xs text-muted">Live order updates every few seconds</span>}
       </div>
 
       {/* Status Header */}
